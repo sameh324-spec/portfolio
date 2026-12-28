@@ -136,6 +136,30 @@ html[data-lang="en"] .lede p{line-height:1.75}
 .stats li:nth-child(3) b{color:var(--accent)}
 .stats i{display:block;margin-top:6px;font-style:normal;font-size:.82rem;color:var(--muted);line-height:1.5}
 
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:6px 0 46px}
+.loc{
+  font-family:var(--display);font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);padding:9px 15px;border:1px solid var(--line);border-radius:999px;
+}
+.wa{
+  display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;
+  background:var(--accent);color:#0A0B0D;font-weight:600;font-size:.95rem;text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.wa svg{width:18px;height:18px;fill:currentColor;flex:none}
+.wa .num{font-family:var(--display);font-weight:500;font-size:.82rem;letter-spacing:.03em;opacity:.62}
+.wa:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(199,244,90,.22)}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.skills{display:grid;gap:0;margin:0 0 34px;border-top:1px solid var(--line)}
+.skills li{
+  display:flex;align-items:baseline;gap:16px;padding:19px 0;border-bottom:1px solid var(--line);
+  font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--txt);line-height:1.5;
+}
+.skills li::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;
+  transform:translateY(-3px);
+}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .contact li{
   padding:8px 14px;border:1px solid var(--line);border-radius:999px;
@@ -243,6 +267,10 @@ html[data-lang="en"] .cap{letter-spacing:-.005em}
 }
 @media (max-width:760px){
   body{font-size:16px}
+  .hero-meta{gap:12px;margin-bottom:34px}
+  .loc{align-self:flex-start}
+  .wa{width:100%;justify-content:center;padding:13px 16px;gap:8px}
+  .wa .num{font-size:.78rem}
   .wrap{padding-inline:18px}
   .stats b{font-size:clamp(1.15rem,5.6vw,1.6rem)}
   .stats li{padding:16px 12px 14px}
@@ -274,7 +302,6 @@ html[data-lang="en"] .cap{letter-spacing:-.005em}
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#about"><span class="ar">تعريف</span><span class="en" lang="en">About</span></a>
-      <a href="#process"><span class="ar">العملية</span><span class="en" lang="en">Process</span></a>
       <a href="#campaigns"><span class="ar">الكامبيز</span><span class="en" lang="en">Campaigns</span></a>
     </nav>
     <button class="lang" id="langToggle" type="button" aria-label="Switch language">EN</button>
@@ -290,49 +317,33 @@ html[data-lang="en"] .cap{letter-spacing:-.005em}
         <span class="ar">سامح مختار زيدان</span>
         <span class="en" lang="en">Sameh Mokhtar Zidan</span>
       </h1>
-      <p class="role"><span class="ar">تسويق بالعمولة للتجارة الإلكترونية</span><span class="en" lang="en">Affiliate marketing for e-commerce</span></p>
-      <div class="lede">
-        <p><span class="ar">شغلي: أختار المنتج اللي يستاهل، أجهز المحتوى اللي يعرّف بيه، وأتابع الطلب لحد التسليم.</span>
-           <span class="en" lang="en">My work: I pick the product that is worth it, prepare the content that introduces it, and follow the order through to delivery.</span></p>
-        <p><span class="ar">اشتغلت على صفقة وفندور وجيوفاني وأنجزني، وعندي كمان شغل ميديا باينج على ميتا.</span>
-           <span class="en" lang="en">I have worked on Safka, Vendor, Giovanni and Angazny, and I also do media buying on Meta.</span></p>
+
+      <div class="hero-meta">
+        <span class="loc"><span class="ar">جيزة</span><span class="en" lang="en">Giza</span></span>
+        <a class="wa" href="https://wa.me/201028939610" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.31-1.18l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.34c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.7 8.23 8.23 0 4.54-3.69 8.24-8.1 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+          <span class="ar">كلّمني على واتساب</span><span class="en" lang="en">Message me on WhatsApp</span>
+          <b class="num" dir="ltr">01028939610</b>
+        </a>
       </div>
 
-      <ul class="stats">
-        <li><b data-count="34">34</b><i><span class="ar">حملة على ميتا</span><span class="en" lang="en">Meta campaigns</span></i></li>
-        <li><b data-count="473">473</b><i><span class="ar">عملية شراء</span><span class="en" lang="en">purchases</span></i></li>
-        <li><b data-count="21.20" data-dec="2">21.20</b><i><span class="ar">ج.م متوسط تكلفة الشراء</span><span class="en" lang="en">EGP average cost per purchase</span></i></li>
+      <ul class="skills">
+        <li><span class="ar">أفلييت ماركتينج</span><span class="en" lang="en">Affiliate marketing</span></li>
+        <li><span class="ar">ميديا باير</span><span class="en" lang="en">Media buyer</span></li>
+        <li><span class="ar">قراءة وتحليل الأرقام</span><span class="en" lang="en">Reading and analysing numbers</span></li>
+        <li><span class="ar">فوركاستنج للمنتج</span><span class="en" lang="en">Product forecasting</span></li>
       </ul>
 
       <ul class="contact">
         <li><a href="mailto:sameh324@gmail.com">sameh324@gmail.com</a></li>
-        <li><a href="tel:+201028939610">01028939610</a></li>
-        <li><span class="ar">البدرشين، الجيزة</span><span class="en" lang="en">Badrashin, Giza</span></li>
         <li>Facebook · Sameh Mokhtar Zidan</li>
       </ul>
     </div>
   </section>
 
-  <section class="sec process" id="process">
-    <div class="wrap">
-      <p class="eyebrow"><span>02</span></p>
-      <h2><span class="ar">عملية الماركتنيج</span><span class="en" lang="en">How the work runs</span></h2>
-      <ol class="steps">
-        <li class="reveal"><span class="n">01</span><h3><span class="ar">المنتج</span><span class="en" lang="en">The product</span></h3><p><span class="ar">السعر والهامش والشحن والمرتجعات قبل أي شغل.</span>
-             <span class="en" lang="en">Price, margin, shipping and returns before any work.</span></p></li>
-        <li class="reveal"><span class="n">02</span><h3><span class="ar">المحتوى</span><span class="en" lang="en">The content</span></h3><p><span class="ar">فيديو أو بوست يعرّف بالمنتج من غير مبالغة.</span>
-             <span class="en" lang="en">A video or a post that introduces the product with no exaggeration.</span></p></li>
-        <li class="reveal"><span class="n">03</span><h3><span class="ar">النشر</span><span class="en" lang="en">Publishing</span></h3><p><span class="ar">على القنوات اللي فيها العميل.</span>
-             <span class="en" lang="en">On the channels where the customer is.</span></p></li>
-        <li class="reveal"><span class="n">04</span><h3><span class="ar">المتابعة</span><span class="en" lang="en">Follow-up</span></h3><p><span class="ar">رد على الاستفسارات ومتابعة الطلب لحد التسليم.</span>
-             <span class="en" lang="en">Answering questions and following the order through to delivery.</span></p></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="sec campaigns" id="campaigns">
     <div class="wrap">
-      <p class="eyebrow"><span>03</span></p>
+      <p class="eyebrow"><span>02</span></p>
       <h2><span class="ar">الكامبيز</span><span class="en" lang="en">Campaigns</span></h2>
       <div class="gallery">
       <figure class="shot reveal">
